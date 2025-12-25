@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success | BUY CART</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body
+    style="background: var(--bg-sub); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+    <div class="card" style="max-width: 500px; text-align: center; padding: 60px 40px; animation: slideUp 0.6s ease;">
+        <div
+            style="width: 80px; height: 80px; background: #e6fffa; color: #03a685; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 40px;">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h1 class="heading-md" style="margin-bottom: 15px;">{{ title|default('Action Successful!') }}</h1>
+        <p style="color: var(--text-light); margin-bottom: 40px; font-size: 16px;">{{ message|default('Your request has
+            been processed correctly.') }}</p>
+
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <a href="{{ url_for('home') }}" class="btn btn-primary" style="flex: 1;">GO TO HOME</a>
+            <a href="{{ url_for('next_page') }}" class="btn btn-outline" style="flex: 1;">CONTINUE SHOPPING</a>
+        </div>
+    </div>
+
+    <style>
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body>
+
+</html>

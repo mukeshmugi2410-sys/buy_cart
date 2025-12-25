@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Bag | BUY CART</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .cart-items-section {
+            border-top: 1px solid var(--border);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 20px;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .item-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .item-meta {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .qty-picker {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-sub);
+            padding: 5px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            width: fit-content;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0 10px;
+            font-weight: 700;
+        }
+
+        .summary-box {
+            background: #fff;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .summary-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .summary-row.total {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 25px;
+            right: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="{{ url_for('home') }}" class="logo">BUY CART</a>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('next_page') }}">Shop</a>
+                <a href="#footer">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <form action="{{ url_for('search') }}" method="GET" class="search-container">
+                    <i class="fa fa-search"></i>
+                    <input type="text" name="q" placeholder="Search for products">
+                </form>
+                <a href="{{ url_for('cart') }}"><i class="fa-solid fa-bag-shopping"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container section-padding">
+        <h2 class="heading-md">Shopping Bag {% if items %}({{ items|length }}){% endif %}</h2>
+
+        <div class="cart-grid">
+            <div class="cart-items-section">
+                {% if items %}
+                {% for item in items %}
+                <div class="cart-item" data-id="{{ item.id }}">
+                    <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.product_name }}">
+                    <div class="item-details">
+                        <div class="item-name">{{ item.product_name }}</div>
+                        <div class="item-meta">Seller: BUY CART</div>
+                        <div class="qty-picker" data-id="{{ item.id }}">
+                            <button class="qty-btn" data-change="-1">-</button>
+                            <span id="qty-{{ item.id }}">{{ item.quantity }}</span>
+                            <button class="qty-btn" data-change="1">+</button>
+                        </div>
+                    </div>
+                    <div class="item-price"
+                        style="display: flex; flex-direction: column; justify-content: center; align-items: flex-end;">
+                        <div style="font-weight: 800; font-size: 16px;" id="total-{{ item.id }}">₹{{ item.price *
+                            item.quantity }}</div>
+                        <div style="font-size: 12px; text-decoration: line-through; color: var(--text-muted);">₹{{
+                            (item.price|float * 1.2)|round|int }}</div>
+                    </div>
+                    <button class="remove-btn" data-id="{{ item.id }}"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div style="padding: 100px 0; text-align: center;">
+                    <i class="fa-solid fa-bag-shopping"
+                        style="font-size: 60px; color: var(--border); margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 20px;">Your bag is empty!</h3>
+                    <a href="{{ url_for('next_page') }}" class="btn btn-primary">Start Shopping</a>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if items %}
+            <aside class="summary-box">
+                <div class="summary-title">Order Summary</div>
+
+                {% set subtotal = 0 %}
+                {% for item in items %}
+                {% set subtotal = subtotal + (item.price * item.quantity) %}
+                {% endfor %}
+
+                <div class="summary-row">
+                    <span>Bag Total</span>
+                    <span id="subtotal">₹{{ subtotal }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Bag Discount</span>
+                    <span style="color: #03a685;">-₹{{ (subtotal * 0.05) | round | int }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Convenience Fee</span>
+                    <span style="color: #03a685;">FREE</span>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Order Total</span>
+                    <span id="grand-total">₹{{ (subtotal * 0.95) | round | int }}</span>
+                </div>
+
+                <a href="{{ url_for('checkout_form', pid=items[0].product_id) }}" class="btn btn-primary"
+                    style="width: 100%; margin-top: 25px; padding: 15px;">Place Order</a>
+            </aside>
+            {% endif %}
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Quantity Changes
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const picker = e.target.closest('.qty-picker');
+                    const id = picker.dataset.id;
+                    const change = e.target.dataset.change;
+                    window.location.href = `/update_cart/${id}/${change}`;
+                });
+            });
+
+            // Removal
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.target.closest('.remove-btn').dataset.id;
+                    if (confirm('Remove item from bag?')) {
+                        window.location.href = `/remove_from_cart/${id}`;
+                    }
+                });
+            });
+        });
+    </script>
+    <footer
+        style="padding: 40px 20px; text-align: center; border-top: 1px solid var(--border); color: var(--text-light); font-size: 14px; margin-top: 50px;">
+        &copy; 2025 BUY CART. Developed by Mukesh. All rights reserved.
+    </footer>
+</body>
+
+</html>

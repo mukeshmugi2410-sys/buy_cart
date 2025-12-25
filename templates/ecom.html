@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUY CART | Minimalist E-Commerce</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="{{ url_for('home') }}" class="logo">BUY CART</a>
+
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('next_page') }}">Shop</a>
+                <a href="#footer">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <form action="{{ url_for('search') }}" method="GET" class="search-container">
+                    <i class="fa fa-search"></i>
+                    <input type="text" name="q" placeholder="Search for products, brands and more">
+                </form>
+                <a href="{{ url_for('log_in') }}"><i class="fa-regular fa-user"></i></a>
+                <a href="{{ url_for('cart') }}"><i class="fa-solid fa-bag-shopping"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Grid (Moved up for better quick access) -->
+    <main class="container" style="padding: 40px 20px;">
+        <div style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;">
+            <a href="{{ url_for('next_page') }}" style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="{{url_for('static',filename='images/fashion.jpg')}}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Fashion</div>
+            </a>
+            <a href="{{ url_for('next_page') }}" style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="{{url_for('static',filename='images/beauty.jpg')}}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Beauty</div>
+            </a>
+            <a href="{{ url_for('next_page') }}" style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="{{url_for('static',filename='images/tech.jpg')}}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Tech</div>
+            </a>
+            <a href="{{ url_for('next_page') }}" style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="{{url_for('static',filename='images/home.jpg')}}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Home</div>
+            </a>
+            <a href="{{ url_for('next_page') }}" style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="{{url_for('static',filename='images/home appllinces.jpg')}}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Appliances
+                </div>
+            </a>
+            <a href="{{ url_for('next_page') }}" style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="{{url_for('static',filename='images/grocery.jpg')}}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Grocery</div>
+            </a>
+            <a href="{{ url_for('next_page') }}#toys"
+                style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="{{url_for('static',filename='images/toy.jpg')}}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Toys</div>
+            </a>
+            <a href="{{ url_for('next_page') }}#sports"
+                style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="{{url_for('static',filename='images/sports-tools.jpg')}}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Sports</div>
+            </a>
+            <a href="{{ url_for('next_page') }}#books"
+                style="text-align: center; min-width: 80px; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?q=80&w=200&auto=format&fit=crop"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); padding: 2px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 5px;">Books</div>
+            </a>
+        </div>
+    </main>
+
+    <!-- Hero Banner -->
+    <section style="background: #fff5f7; border-bottom: 1px solid var(--border); padding: 80px 0;">
+        <div class="container">
+            <div style="max-width: 600px;">
+                <h1 class="heading-lg"
+                    style="margin-bottom: 20px; color: var(--text-main); font-size: 48px; line-height: 1.1;">FLAT 50%
+                    OFF ON <span style="color: var(--primary);">NEW ARRIVALS</span></h1>
+                <p style="color: var(--text-light); margin-bottom: 40px; font-size: 20px;">Premium minimalist wear for
+                    those who value quality and simplicity.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="{{ url_for('next_page') }}" class="btn btn-primary" style="padding: 15px 40px;">SHOP
+                        NOW</a>
+                    <div
+                        style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--text-main);">
+                        <i class="fa-solid fa-gem" style="color: var(--primary);"></i> AUTHENTIC BRANDS
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed category grid -->
+    <section class="container section-padding">
+        <h2 class="heading-md" style="margin-bottom: 40px;">Featured Collections</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;">
+            <a href="{{ url_for('next_page') }}" class="card">
+                <img src="{{url_for('static',filename='images/fashion.jpg')}}" class="card-img" style="height: 350px;">
+                <div class="card-info">
+                    <div class="card-title">Premium Fashion</div>
+                    <div class="card-desc">Top Trending Styles</div>
+                </div>
+            </a>
+            <a href="{{ url_for('next_page') }}" class="card">
+                <img src="{{url_for('static',filename='images/tech.jpg')}}" class="card-img" style="height: 350px;">
+                <div class="card-info">
+                    <div class="card-title">Lifestyle Tech</div>
+                    <div class="card-desc">Smart Gadgets</div>
+                </div>
+            </a>
+            <a href="{{ url_for('next_page') }}" class="card">
+                <img src="{{url_for('static',filename='images/home.jpg')}}" class="card-img" style="height: 350px;">
+                <div class="card-info">
+                    <div class="card-title">Home Decor</div>
+                    <div class="card-desc">Minimalist Interiors</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section
+        style="background: var(--bg-sub); padding: 80px 0; text-align: center; border-top: 1px solid var(--border);">
+        <div class="container">
+            <h2 class="heading-md" style="margin-bottom: 20px;">The BUY CART Promise</h2>
+            <p style="max-width: 700px; margin: 0 auto 40px; color: var(--text-light); line-height: 1.8;">We believe in
+                the power of minimalism. Every product in our collection is handpicked to ensure the highest quality
+                materials and timeless designs that never go out of style.</p>
+            <div style="display: flex; justify-content: center; gap: 50px; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <i class="fa-solid fa-rotate-left"
+                        style="font-size: 30px; color: var(--primary); margin-bottom: 15px;"></i>
+                    <div style="font-weight: 700; font-size: 14px;">14 DAY RETURNS</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fa-solid fa-shield-check"
+                        style="font-size: 30px; color: var(--primary); margin-bottom: 15px;"></i>
+                    <div style="font-weight: 700; font-size: 14px;">SECURE PAYMENTS</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fa-solid fa-truck-fast"
+                        style="font-size: 30px; color: var(--primary); margin-bottom: 15px;"></i>
+                    <div style="font-weight: 700; font-size: 14px;">EXPRESS DELIVERY</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Online Shopping</h4>
+                    <ul>
+                        <li><a href="#">Men</a></li>
+                        <li><a href="#">Women</a></li>
+                        <li><a href="#">Kids</a></li>
+                        <li><a href="#">Home & Living</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Cancellation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Policies</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Returns & Exchange</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 BUY CART. Developed by Mukesh. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

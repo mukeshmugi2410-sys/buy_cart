@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection | BUY CART</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .shop-container {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 40px;
+            padding-top: 40px;
+        }
+
+        .filter-section {
+            border-right: 1px solid var(--border);
+            padding-right: 20px;
+        }
+
+        .filter-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .filter-list {
+            margin-bottom: 30px;
+        }
+
+        .filter-item {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .filter-item:hover {
+            color: var(--primary);
+        }
+
+        .products-section h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .shop-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-section {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">BUY CART</a>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('next_page') }}">Shop</a>
+                <a href="#footer">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <form action="{{ url_for('search') }}" method="GET" class="search-container">
+                    <i class="fa fa-search"></i>
+                    <input type="text" name="q" placeholder="Search for products"
+                        value="{{ search_query if search_query else '' }}">
+                </form>
+                <a href="{{ url_for('log_in') }}"><i class="fa-regular fa-user"></i></a>
+                <a href="{{ url_for('cart') }}"><i class="fa-solid fa-bag-shopping"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="shop-container">
+            <!-- Sidebar -->
+            <aside class="filter-section">
+                <div class="filter-title">Categories</div>
+                <div class="filter-list">
+                    <a href="{{ url_for('next_page') }}#fashion" class="filter-item">Fashion</a>
+                    <a href="{{ url_for('next_page') }}#beauty" class="filter-item">Beauty</a>
+                    <a href="{{ url_for('next_page') }}#electronics" class="filter-item">Electronics</a>
+                    <a href="{{ url_for('next_page') }}#home" class="filter-item">Home & Living</a>
+                    <a href="{{ url_for('next_page') }}#appliances" class="filter-item">Appliances</a>
+                    <a href="{{ url_for('next_page') }}#grocery" class="filter-item">Grocery</a>
+                    <a href="{{ url_for('next_page') }}#toys" class="filter-item">Toys</a>
+                    <a href="{{ url_for('next_page') }}#sports" class="filter-item">Sports</a>
+                    <a href="{{ url_for('next_page') }}#books" class="filter-item">Books</a>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="products-section">
+                {% if search_query %}
+                <h2>Search Results for "{{ search_query }}"</h2>
+                {% if products %}
+                <div class="product-grid">
+                    {% for product in products %}
+                    <div class="card">
+                        <a href="{{ url_for('product', pid=product.id) }}">
+                            <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="card-img"
+                                alt="{{ product.name }}">
+                            <div class="card-info">
+                                <div class="card-title">{{ product.name }}</div>
+                                <div class="card-desc">{{ product.category|capitalize }}</div>
+                                <div class="card-price">
+                                    ₹{{ product.price }}
+                                    <span class="price-original">₹{{ (product.price|float * 1.2)|round|int }}</span>
+                                    <span class="price-discount">(20% OFF)</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div style="padding: 60px 0; text-align: center;">
+                    <i class="fa-solid fa-magnifying-glass"
+                        style="font-size: 40px; color: var(--border); margin-bottom: 20px;"></i>
+                    <h3>No products found for "{{ search_query }}"</h3>
+                    <p style="color: var(--text-light); margin-top: 10px;">Try checking your spelling or use more
+                        general terms</p>
+                    <a href="{{ url_for('next_page') }}" class="btn btn-outline" style="margin-top: 25px;">Back to
+                        Shop</a>
+                </div>
+                {% endif %}
+                {% elif categories %}
+                {% for category, items in categories.items() %}
+                {% if items %}
+                <section id="{{ category }}">
+                    <h2>{{ category }}</h2>
+                    <div class="product-grid">
+                        {% for product in items %}
+                        <div class="card">
+                            <a href="{{ url_for('product', pid=product.id) }}">
+                                <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="card-img"
+                                    alt="{{ product.name }}">
+                                <div class="card-info">
+                                    <div class="card-title">{{ product.name }}</div>
+                                    <div class="card-desc">Premium Quality</div>
+                                    <div class="card-price">
+                                        ₹{{ product.price }}
+                                        <span class="price-original">₹{{ (product.price|float * 1.2)|round|int }}</span>
+                                        <span class="price-discount">(20% OFF)</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2025 BUY CART. Developed by Mukesh. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

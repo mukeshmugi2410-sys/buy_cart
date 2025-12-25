@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | MODERN_STORE</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .checkout-main {
+            border-right: 1px solid var(--border);
+            padding-right: 40px;
+        }
+
+        .checkout-section {
+            margin-bottom: 40px;
+        }
+
+        .checkout-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .checkout-section-title span {
+            background: var(--text-main);
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .summary-mini {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .payment-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-card.active {
+            border-color: var(--primary);
+            background: #fff1f4;
+        }
+
+        .payment-card i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-main {
+                border-right: none;
+                padding-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Simple Navbar for Checkout -->
+    <header class="navbar">
+        <div class="container nav-content" style="justify-content: center;">
+            <a href="/" class="logo">BUY CART - SECURE CHECKOUT</a>
+        </div>
+    </header>
+
+    <main class="container section-padding">
+        <div class="checkout-grid">
+            <div class="checkout-main">
+                <form action="{{ url_for('place_order') }}" method="POST">
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <input type="hidden" name="product_name" value="{{ product.name }}">
+                    <input type="hidden" name="price" value="{{ product.price }}">
+
+                    <!-- Step 1: Delivery -->
+                    <div class="checkout-section">
+                        <h2 class="checkout-section-title"><span>1</span> Delivery Address</h2>
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="name" class="form-input" placeholder="Enter your full name"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mobile Number</label>
+                            <input type="tel" name="phone" class="form-input" placeholder="e.g. 9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address (Area and Street)</label>
+                            <input type="text" name="address" class="form-input" placeholder="Enter full address"
+                                required>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label class="form-label">Pincode</label>
+                                <input type="text" name="pincode" class="form-input" placeholder="e.g. 600001" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">City / District</label>
+                                <input type="text" class="form-input" placeholder="e.g. Chennai" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Payment -->
+                    <div class="checkout-section">
+                        <h2 class="checkout-section-title"><span>2</span> Payment Method</h2>
+                        <div class="payment-grid">
+                            <div class="payment-card active" onclick="setPayment(this, 'cod')">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                                <strong>Cash on Delivery</strong>
+                            </div>
+                            <div class="payment-card" onclick="setPayment(this, 'card')">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <strong>Card Payment</strong>
+                            </div>
+                        </div>
+                        <input type="hidden" name="payment_type" id="payment_type" value="COD">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; padding: 20px; font-size: 16px;">Complete Purchase</button>
+                </form>
+            </div>
+
+            <!-- Right: Summary -->
+            <aside>
+                <div class="summary-box">
+                    <div class="summary-title">Order Summary</div>
+                    <div class="summary-mini" style="display: flex; gap: 15px; align-items: center;">
+                        <img src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                            style="width: 60px; height: 75px; object-fit: cover; border-radius: 4px;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 14px;">{{ product.name }}</div>
+                            <div style="font-size: 12px; color: var(--text-light);">Qty: 1</div>
+                            <div style="font-weight: 800; margin-top: 5px;">₹{{ product.price }}</div>
+                        </div>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Bag Total</span>
+                        <span>₹{{ product.price }}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span style="color: #03a685;">FREE</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Payable</span>
+                        <span>₹{{ product.price }}</span>
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top: 20px; text-align: center; color: var(--text-muted); font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fa-solid fa-shield-halved"></i> 100% SECURE PAYMENTS
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        function setPayment(el, type) {
+            document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('payment_type').value = type === 'cod' ? 'COD' : 'Card';
+        }
+    </script>
+    <footer
+        style="padding: 40px 20px; text-align: center; border-top: 1px solid var(--border); color: var(--text-light); font-size: 14px; margin-top: 50px;">
+        &copy; 2025 BUY CART. Developed by Mukesh. All rights reserved.
+    </footer>
+</body>
+
+</html>
